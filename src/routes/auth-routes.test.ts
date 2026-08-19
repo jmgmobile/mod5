@@ -68,6 +68,14 @@ describe('POST /api/auth/register', () => {
     expect(response.body.error).toMatch(/contraseña/i);
     expect(mockRegisterPrestador).not.toHaveBeenCalled();
   });
+
+  it('sin body responde 400 en vez de explotar (req.body undefined, email no-string)', async () => {
+    const response = await request(app).post('/api/auth/register');
+
+    expect(response.status).toBe(400);
+    expect(response.body.error).toMatch(/email/i);
+    expect(mockRegisterPrestador).not.toHaveBeenCalled();
+  });
 });
 
 describe('POST /api/auth/login', () => {
