@@ -8,3 +8,9 @@
 .daw-sessions/
 .daw-journal.jsonl
 # END DAW
+
+# Project
+node_modules/
+dist/
+coverage/
+.env
